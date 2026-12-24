@@ -1,0 +1,24 @@
+﻿let ContainerAlerts = datatable(
+    Container: string,
+    Category: string,
+    Severity: string,
+    Finding: string,
+    Status: string
+)
+[
+    "baseline-test", "Configuration", "Medium",
+    "Root user", "Alert",
+    "baseline-test", "Configuration", "Medium",
+    "Writable filesystem", "Alert",
+    "baseline-test", "Configuration", "Medium",
+    "No privilege protection", "Alert",
+    "baseline-test", "Configuration", "Low",
+    "Capabilities not fully dropped", "Alert",
+    "baseline-test", "Runtime", "Medium",
+    "Shell execution detected", "Alert",
+    "hardened-test", "Configuration", "Info",
+    "No configured risks detected", "Pass"
+];
+ContainerAlerts
+| where Status == "Alert"
+| summarize TotalAlerts = count() by Container
