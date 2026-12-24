@@ -1,0 +1,8 @@
+
+Container: baseline-test
+Command: id
+[INFO] Command execution detected
+
+Container: baseline-test
+Command: sh -c echo test
+[ALERT] Shell execution detected
